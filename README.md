@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Mukul — 2D Developer Portfolio
 
 A clean, 2D architectural & vector-styled developer portfolio built with **Flask**, **MySQL**, **HTML5/CSS3**, and **Vanilla JavaScript**.
@@ -22,3 +23,7 @@ A clean, 2D architectural & vector-styled developer portfolio built with **Flask
 ```
 
 Default admin credentials if not overridden in `.env`: `admin` / `admin123`.
+=======
+# Portfolio
+A personal developer portfolio showcasing my projects, technical skills, and web development journey. Built using HTML, CSS, JavaScript, and Python, with a focus on clean UI, responsive design, and backend development.
+>>>>>>> origin/main
