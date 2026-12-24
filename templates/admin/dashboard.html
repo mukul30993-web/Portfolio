@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | {{ site_title }}{% endblock %}
+
+{% block content %}
+<section class="page-banner section">
+    <div class="container admin-header-row">
+        <div>
+            <span class="mono-tag">WORKSPACE // ADMIN</span>
+            <h1>Portfolio Dashboard</h1>
+            <p class="page-subtitle">Manage your MySQL-backed projects, technical skills, credentials, and visitor inbox.</p>
+        </div>
+        <form method="POST" action="{{ url_for('admin.logout') }}">
+            <button type="submit" class="btn btn-secondary">Log Out</button>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if db_error %}
+            <div class="flash-alert flash-error" style="margin-bottom: 1.5rem;">
+                <span>{{ db_error }}</span>
+            </div>
+        {% endif %}
+
+        <div class="admin-stats-grid">
+            <div class="card-2d stat-card">
+                <span class="mono-tag">PROJECTS</span>
+                <strong>{{ projects|length }}</strong>
+            </div>
+            <div class="card-2d stat-card">
+                <span class="mono-tag">SKILLS</span>
+                <strong>{{ skills|length }}</strong>
+            </div>
+            <div class="card-2d stat-card">
+                <span class="mono-tag">ACHIEVEMENTS</span>
+                <strong>{{ achievements|length }}</strong>
+            </div>
+            <div class="card-2d stat-card">
+                <span class="mono-tag">MESSAGES</span>
+                <strong>{{ messages|length }}</strong>
+            </div>
+        </div>
+
+        <div class="admin-panels">
+            <!-- Projects -->
+            <div class="card-2d admin-panel">
+                <div class="panel-head">
+                    <h2>Projects</h2>
+                    <span class="mono-tag">{{ projects|length }} TOTAL</span>
+                </div>
+
+                <form method="POST" action="{{ url_for('admin.add_project') }}" enctype="multipart/form-data" class="admin-form-grid">
+                    <input type="text" name="title" placeholder="Project Title *" required>
+                    <input type="text" name="category" placeholder="Category (e.g. Web Development)" value="Web Development">
+                    <input type="text" name="technologies" placeholder="Technologies (comma-separated)">
+                    <input type="url" name="github_url" placeholder="GitHub URL">
+                    <input type="url" name="demo_url" placeholder="Live Demo URL (optional)">
+                    <input type="text" name="image_path" placeholder="Static image path (e.g. images/project1.png)">
+                    <input type="file" name="image_file" accept=".png,.jpg,.jpeg,.webp,.svg" aria-label="Upload project image">
+                    <textarea name="description" rows="2" placeholder="Concise project description" class="full-span"></textarea>
+                    <button type="submit" class="btn btn-primary full-span">Add Project</button>
+                </form>
+
+                <div class="admin-list">
+                    {% for project in projects %}
+                        <div class="admin-item-card">
+                            <div class="admin-list-row">
+                                <div>
+                                    <strong>{{ project.title }}</strong>
+                                    <span class="mono-tag">{{ project.category or 'Uncategorized' }}</span>
+                                    <p>{{ project.technologies }}</p>
+                                </div>
+                                <div class="admin-row-actions">
+                                    <button type="button" class="btn btn-sm btn-secondary edit-toggle-btn" data-target="edit-project-{{ project.id }}">Edit</button>
+                                    <form method="POST" action="{{ url_for('admin.delete_project', project_id=project.id) }}">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <form id="edit-project-{{ project.id }}" method="POST" action="{{ url_for('admin.edit_project', project_id=project.id) }}" enctype="multipart/form-data" class="admin-edit-drawer" hidden>
+                                <div class="admin-form-grid">
+                                    <input type="text" name="title" value="{{ project.title }}" placeholder="Project Title *" required>
+                                    <input type="text" name="category" value="{{ project.category or '' }}" placeholder="Category">
+                                    <input type="text" name="technologies" value="{{ project.technologies or '' }}" placeholder="Technologies">
+                                    <input type="url" name="github_url" value="{{ project.github_url or '' }}" placeholder="GitHub URL">
+                                    <input type="url" name="demo_url" value="{{ project.demo_url or '' }}" placeholder="Demo URL">
+                                    <input type="text" name="image_path" value="{{ project.image or '' }}" placeholder="Image path (e.g. images/project1.png)">
+                                    <input type="file" name="image_file" accept=".png,.jpg,.jpeg,.webp,.svg" aria-label="Replace project image">
+                                    <textarea name="description" rows="2" placeholder="Project description" class="full-span">{{ project.description or '' }}</textarea>
+                                    <div class="admin-edit-actions full-span">
+                                        <button type="submit" class="btn btn-sm btn-primary">Save Changes</button>
+                                        <button type="button" class="btn btn-sm btn-secondary edit-cancel-btn" data-target="edit-project-{{ project.id }}">Cancel</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    {% else %}
+                        <p class="muted-text">No projects stored in MySQL yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="card-2d admin-panel">
+                <div class="panel-head">
+                    <h2>Skills</h2>
+                    <span class="mono-tag">{{ skills|length }} TOTAL</span>
+                </div>
+
+                <form method="POST" action="{{ url_for('admin.add_skill') }}" class="admin-form-grid">
+                    <input type="text" name="name" placeholder="Skill Name *" required>
+                    <input type="text" name="category" placeholder="Category (Languages, Frameworks & DB, Core Concepts)">
+                    <input type="number" name="proficiency" min="1" max="100" value="85" placeholder="Proficiency %">
+                    <button type="submit" class="btn btn-primary">Add Skill</button>
+                </form>
+
+                <div class="admin-list">
+                    {% for skill in skills %}
+                        <div class="admin-item-card">
+                            <div class="admin-list-row">
+                                <div>
+                                    <strong>{{ skill.name }}</strong>
+                                    <span class="mono-tag">{{ skill.category or 'General' }} &middot; {{ skill.proficiency }}%</span>
+                                </div>
+                                <div class="admin-row-actions">
+                                    <button type="button" class="btn btn-sm btn-secondary edit-toggle-btn" data-target="edit-skill-{{ skill.id }}">Edit</button>
+                                    <form method="POST" action="{{ url_for('admin.delete_skill', skill_id=skill.id) }}">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <form id="edit-skill-{{ skill.id }}" method="POST" action="{{ url_for('admin.edit_skill', skill_id=skill.id) }}" class="admin-edit-drawer" hidden>
+                                <div class="admin-form-grid">
+                                    <input type="text" name="name" value="{{ skill.name }}" placeholder="Skill Name *" required>
+                                    <input type="text" name="category" value="{{ skill.category or '' }}" placeholder="Category">
+                                    <input type="number" name="proficiency" min="1" max="100" value="{{ skill.proficiency or 80 }}" placeholder="Proficiency %">
+                                    <div class="admin-edit-actions full-span">
+                                        <button type="submit" class="btn btn-sm btn-primary">Save Changes</button>
+                                        <button type="button" class="btn btn-sm btn-secondary edit-cancel-btn" data-target="edit-skill-{{ skill.id }}">Cancel</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    {% else %}
+                        <p class="muted-text">No custom skills in MySQL yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Achievements & Certifications -->
+            <div class="card-2d admin-panel">
+                <div class="panel-head">
+                    <h2>Achievements &amp; Certificates</h2>
+                    <span class="mono-tag">{{ achievements|length }} TOTAL</span>
+                </div>
+
+                <form method="POST" action="{{ url_for('admin.add_achievement') }}" enctype="multipart/form-data" class="admin-form-grid">
+                    <input type="text" name="title" placeholder="Achievement Title *" required>
+                    <input type="date" name="date_earned" aria-label="Date earned">
+                    <input type="text" name="certificate_image" placeholder="Certificate path (optional)">
+                    <input type="file" name="certificate_file" accept=".png,.jpg,.jpeg,.webp,.svg" aria-label="Upload certificate image">
+                    <textarea name="description" rows="2" placeholder="Description" class="full-span"></textarea>
+                    <button type="submit" class="btn btn-primary full-span">Add Achievement</button>
+                </form>
+
+                <div class="admin-list">
+                    {% for item in achievements %}
+                        <div class="admin-item-card">
+                            <div class="admin-list-row">
+                                <div>
+                                    <strong>{{ item.title }}</strong>
+                                    <span class="mono-tag">{{ item.date_earned or 'No date' }}</span>
+                                    <p>{{ item.description }}</p>
+                                </div>
+                                <div class="admin-row-actions">
+                                    <button type="button" class="btn btn-sm btn-secondary edit-toggle-btn" data-target="edit-achievement-{{ item.id }}">Edit</button>
+                                    <form method="POST" action="{{ url_for('admin.delete_achievement', achievement_id=item.id) }}">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <form id="edit-achievement-{{ item.id }}" method="POST" action="{{ url_for('admin.edit_achievement', achievement_id=item.id) }}" enctype="multipart/form-data" class="admin-edit-drawer" hidden>
+                                <div class="admin-form-grid">
+                                    <input type="text" name="title" value="{{ item.title }}" placeholder="Achievement Title *" required>
+                                    <input type="date" name="date_earned" value="{{ item.date_earned or '' }}" aria-label="Date earned">
+                                    <input type="text" name="certificate_image" value="{{ item.certificate_image or '' }}" placeholder="Certificate path">
+                                    <input type="file" name="certificate_file" accept=".png,.jpg,.jpeg,.webp,.svg" aria-label="Replace certificate image">
+                                    <textarea name="description" rows="2" placeholder="Description" class="full-span">{{ item.description or '' }}</textarea>
+                                    <div class="admin-edit-actions full-span">
+                                        <button type="submit" class="btn btn-sm btn-primary">Save Changes</button>
+                                        <button type="button" class="btn btn-sm btn-secondary edit-cancel-btn" data-target="edit-achievement-{{ item.id }}">Cancel</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    {% else %}
+                        <p class="muted-text">No achievements added yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Contact Messages -->
+            <div class="card-2d admin-panel">
+                <div class="panel-head">
+                    <h2>Contact Inbox</h2>
+                    <span class="mono-tag">{{ messages|length }} MESSAGES</span>
+                </div>
+
+                <div class="admin-list">
+                    {% for msg in messages %}
+                        <div class="admin-list-row">
+                            <div>
+                                <strong>{{ msg.name }}</strong>
+                                <span class="mono-tag">{{ msg.email }}</span>
+                                <p>{{ msg.message }}</p>
+                            </div>
+                            <form method="POST" action="{{ url_for('admin.delete_message', message_id=msg.id) }}">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <p class="muted-text">No visitor messages yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

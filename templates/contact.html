@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | {{ site_title }}{% endblock %}
+
+{% block content %}
+<section class="page-banner section">
+    <div class="container">
+        <span class="mono-tag">GET IN TOUCH // {{ site_location }}</span>
+        <h1>Contact {{ site_owner|title }}</h1>
+        <p class="page-subtitle">Seeking Python Developer Internship &amp; Fresher opportunities in backend and full-stack web development.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% include "partials/contact_section.html" %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}

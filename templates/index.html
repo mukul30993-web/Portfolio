@@ -1,0 +1,604 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site_title }}{% endblock %}
+
+{% block content %}
+<div id="hold-intro-gate" class="hold-intro-gate is-active" role="dialog" aria-modal="true" aria-labelledby="intro-gate-title">
+    <div class="hold-intro-bg" aria-hidden="true"></div>
+
+    <div class="hold-intro-topbar container">
+        <span class="mono-tag">00 // MUKUL PORTFOLIO GATE</span>
+        <button type="button" id="intro-skip-btn" class="intro-skip-btn">SKIP INTRO &rarr;</button>
+    </div>
+
+    <div class="hold-intro-stage container">
+        <div class="intro-words-stack" id="intro-gate-title">
+            <div class="intro-word-line" data-line="1">
+                <span class="intro-word-outline" aria-hidden="true">MUKUL</span>
+                <span class="intro-word-fill">MUKUL</span>
+            </div>
+            <div class="intro-word-line" data-line="2">
+                <span class="intro-word-outline" aria-hidden="true">PYTHON</span>
+                <span class="intro-word-fill">PYTHON</span>
+            </div>
+        </div>
+
+        <div class="intro-character-vessel" aria-hidden="true">
+            <svg class="intro-char-svg" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <clipPath id="intro-char-clip">
+                        <rect id="intro-char-clip-rect" x="0" y="280" width="280" height="280" />
+                    </clipPath>
+                </defs>
+
+                <!-- Base Hollow Ink-Outlined 2D Dev Laptop & Coffee -->
+                <g class="intro-char-wire" fill="rgba(20, 20, 19, 0.03)" stroke="#141413" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Desk floor rule -->
+                    <line x1="28" y1="234" x2="252" y2="234" />
+                    <!-- Laptop lid & base -->
+                    <rect x="46" y="76" width="144" height="106" rx="10" />
+                    <rect x="58" y="88" width="120" height="82" rx="4" />
+                    <path d="M32 182 H204 L216 218 H20 Z" />
+                    <line x1="92" y1="204" x2="144" y2="204" />
+                    <!-- Code glyph wireframe -->
+                    <path d="M84 126 L72 136 L84 146 M106 126 L118 136 L106 146 M98 122 L92 150" fill="none" />
+                    <!-- Coffee Mug beside laptop -->
+                    <path d="M214 144 H246 V178 A8 8 0 0 1 238 186 H222 A8 8 0 0 1 214 178 Z" />
+                    <path d="M246 150 H255 A5 5 0 0 1 255 168 H246" fill="none" />
+                    <path d="M224 134 Q227 125 224 118 M236 134 Q239 125 236 118" fill="none" />
+                    <!-- Spark -->
+                    <path d="M168 46 L172 56 L182 60 L172 64 L168 74 L164 64 L154 60 L164 56 Z" />
+                </g>
+
+                <!-- Clipped Live-Filling Paper & Ink Vector Layer -->
+                <g clip-path="url(#intro-char-clip)">
+                    <line x1="28" y1="234" x2="252" y2="234" stroke="#141413" stroke-width="3" />
+                    <!-- Cobalt Blue Lid & Cream Keyboard Base -->
+                    <rect x="46" y="76" width="144" height="106" rx="10" fill="#2563eb" stroke="#141413" stroke-width="2.6" />
+                    <rect x="58" y="88" width="120" height="82" rx="4" fill="#fffdf7" stroke="#141413" stroke-width="2.4" />
+                    <path d="M32 182 H204 L216 218 H20 Z" fill="#ede6d6" stroke="#141413" stroke-width="2.6" stroke-linejoin="round" />
+                    <line x1="92" y1="204" x2="144" y2="204" stroke="#141413" stroke-width="3" stroke-linecap="round" />
+                    <!-- Active Code Highlight on Screen -->
+                    <rect x="68" y="98" width="52" height="10" rx="2" fill="#facc15" stroke="#141413" stroke-width="1.5" />
+                    <path d="M84 126 L72 136 L84 146 M106 126 L118 136 L106 146 M98 122 L92 150" fill="none" stroke="#ff5a36" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Coral Coffee Mug -->
+                    <path d="M214 144 H246 V178 A8 8 0 0 1 238 186 H222 A8 8 0 0 1 214 178 Z" fill="#ff5a36" stroke="#141413" stroke-width="2.6" />
+                    <path d="M246 150 H255 A5 5 0 0 1 255 168 H246" fill="none" stroke="#141413" stroke-width="2.6" />
+                    <path d="M224 134 Q227 125 224 118 M236 134 Q239 125 236 118" fill="none" stroke="#141413" stroke-width="2.4" stroke-linecap="round" />
+                    <!-- Sticker Yellow Star Spark -->
+                    <path d="M168 46 L172 56 L182 60 L172 64 L168 74 L164 64 L154 60 L164 56 Z" fill="#facc15" stroke="#141413" stroke-width="2.2" />
+                    <!-- Rising ink meniscus bar -->
+                    <rect id="intro-char-meniscus" x="16" y="278" width="248" height="4" fill="#2563eb" opacity="0.9" />
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <div class="hold-intro-controls container">
+        <button type="button" id="intro-hold-btn" class="intro-hold-btn" aria-label="Scroll mouse wheel down or hold to fill and unlock portfolio">
+            <svg class="intro-progress-ring" viewBox="0 0 110 110" aria-hidden="true">
+                <circle cx="55" cy="55" r="46" class="intro-ring-track" />
+                <circle cx="55" cy="55" r="46" id="intro-ring-progress" class="intro-ring-fill" />
+            </svg>
+            <span class="intro-hold-core">
+                <strong id="intro-hold-pct">0%</strong>
+            </span>
+        </button>
+        <div class="intro-hold-copy">
+            <div class="intro-scroll-title-row">
+                <span class="intro-mouse-pill" aria-hidden="true"><i class="intro-mouse-wheel"></i></span>
+                <span class="intro-hold-title" id="intro-hold-status">SCROLL MOUSE WHEEL DOWN TO FILL</span>
+            </div>
+            <span class="intro-hold-sub">Scroll wheel down (or swipe up / press &darr;) to fill words &amp; enter</span>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var gate = document.getElementById("hold-intro-gate");
+    if (!gate) return;
+    var skipOnce = false;
+    try {
+        skipOnce = sessionStorage.getItem("skip_intro_once") === "1";
+        if (skipOnce) sessionStorage.removeItem("skip_intro_once");
+    } catch (_e) {}
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.location.hash || skipOnce || reduced) {
+        gate.classList.remove("is-active");
+        gate.hidden = true;
+    } else {
+        document.body.classList.add("intro-locked");
+    }
+})();
+</script>
+
+<section id="home" class="hero-dotgrid">
+    <div class="hero-outlined-backdrop" aria-hidden="true">
+        <span>PYTHON</span>
+        <span>DEVELOPER</span>
+    </div>
+    <canvas id="hero-bg-canvas" class="hero-bg-canvas" aria-hidden="true"></canvas>
+    <div class="floating-icons-layer" aria-hidden="true">
+        <button type="button" class="game-emoji-float game-pos-1 anim-invader" data-xp="+100 XP" title="Click for XP">👾</button>
+        <button type="button" class="game-emoji-float game-pos-2 anim-bob" data-xp="PLAYER 1" title="Click for XP">🎮</button>
+        <button type="button" class="game-emoji-float game-pos-3 anim-coin" data-xp="+50 COINS" title="Click for Coins">🪙</button>
+        <button type="button" class="game-emoji-float game-pos-4 anim-bob" data-xp="COMBO x2" title="Click for XP">🕹️</button>
+        <button type="button" class="game-emoji-float game-pos-5 anim-pulse-2d" data-xp="POWER UP!" title="Click for Power Up">⚡</button>
+        <button type="button" class="game-emoji-float game-pos-6 anim-rocket" data-xp="LAUNCH!" title="Click to Boost">🚀</button>
+        <button type="button" class="game-emoji-float game-pos-7 anim-invader" data-xp="GG!" title="Click for Trophy">🏆</button>
+        <button type="button" class="game-emoji-float game-pos-8 anim-coin" data-xp="BULLSEYE!" title="Click for XP">🎯</button>
+    </div>
+
+    <div class="container hero-center">
+        <div class="hero-arcade-badge">🕹️ PRESS START // PORTFOLIO v2.0</div>
+        <h1 class="hero-name">{{ site_owner }}</h1>
+        <p class="hero-bio-lead">
+            PYTHON &amp; FULL-STACK DEVELOPER. BUILDING FLASK WEB APPS, MYSQL &amp; MONGODB DATABASES, AND CLEAN REST APIS.<span class="pixel-cursor" aria-hidden="true"></span>
+        </p>
+        <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-primary">🎮 Let's Talk</a>
+            <a href="{{ url_for('projects.projects_page') }}" class="btn btn-secondary">🚀 View Projects</a>
+        </div>
+    </div>
+
+    <a href="#dev-workspace" class="hero-orbital-stamp" aria-label="Explore interactive 2D developer desk and mini terminal">
+        <svg class="orbital-ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+            <defs>
+                <path id="hero-stamp-path" d="M 90, 90 m -62, 0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0" />
+            </defs>
+            <circle cx="90" cy="90" r="76" class="orbital-band-outer" />
+            <circle cx="90" cy="90" r="48" class="orbital-band-inner" />
+            <text class="orbital-ring-text">
+                <textPath href="#hero-stamp-path" startOffset="0%">
+                    2D DEV DESK • RUN TERMINAL • 
+                </textPath>
+            </text>
+        </svg>
+        <span class="orbital-core-orb">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L14.3 9.7L21 12L14.3 14.3L12 21L9.7 14.3L3 12L9.7 9.7L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+            </svg>
+        </span>
+    </a>
+</section>
+
+<section id="dev-workspace" class="section section-bordered dev-workspace-section">
+    <div class="container">
+        <div class="section-title-center reveal">
+            <span class="mono-tag">00 // INTERACTIVE 2D WORKSPACE</span>
+            <h2>Explore My Dev Desk</h2>
+        </div>
+
+        <div class="dev-workspace-grid">
+            <!-- Left Column: Flat 2D Vector Developer Desk + Playable Arcade Canvas -->
+            <div class="card-2d desk-scene-panel reveal" id="desk-scene-panel">
+                <div class="desk-scene-header">
+                    <span class="mono-tag">MUKUL_DESK.SVG</span>
+                    <div class="desk-header-actions">
+                        <button type="button" id="desk-arcade-toggle" class="desk-mode-btn desk-mode-play" title="Play Bug Smasher 2D mini-game">&#9654; Play Game</button>
+                        <button type="button" id="desk-chaos-toggle" class="desk-mode-btn desk-mode-chaos" title="Trigger 2D Chaos Overdrive">&#9889; Chaos</button>
+                        <span class="desk-status-pill" id="desk-status-pill">STATUS: CODING</span>
+                    </div>
+                </div>
+
+                <div class="desk-canvas-wrap" id="desk-canvas-wrap">
+                    <svg class="desk-svg" viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive 2D developer desk illustration">
+                        <!-- Hotspot 0: Clickable Wall Sticky Note -->
+                        <g class="desk-hotspot" data-desk-cmd="note" tabindex="0" role="button" aria-label="Click sticky note to flip message">
+                            <rect x="26" y="18" width="74" height="54" fill="#facc15" stroke="#141413" stroke-width="2.4" />
+                            <circle cx="63" cy="24" r="3.5" fill="#ff5a36" stroke="#141413" stroke-width="1.5" />
+                            <text id="desk-note-line-1" x="63" y="42" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#141413">PYTHON</text>
+                            <text id="desk-note-line-2" x="63" y="55" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#141413">+ FLASK</text>
+                        </g>
+
+                        <!-- Hotspot 0b: Live Ticking Paper & Ink Wall Clock -->
+                        <g class="desk-hotspot" data-desk-cmd="time" tabindex="0" role="button" aria-label="Click wall clock to check local dev time">
+                            <circle cx="63" cy="112" r="24" fill="#fffdf7" stroke="#141413" stroke-width="2.6" />
+                            <circle cx="63" cy="112" r="20" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="2 4" />
+                            <line id="desk-clock-hour" x1="63" y1="112" x2="63" y2="100" stroke="#141413" stroke-width="2.6" stroke-linecap="round" />
+                            <line id="desk-clock-min" x1="63" y1="112" x2="73" y2="112" stroke="#141413" stroke-width="2" stroke-linecap="round" />
+                            <line id="desk-clock-sec" x1="63" y1="112" x2="63" y2="95" stroke="#ff5a36" stroke-width="1.4" stroke-linecap="round" />
+                            <circle cx="63" cy="112" r="2.6" fill="#141413" />
+                        </g>
+
+                        <!-- Lamp Glow Beam (toggled / disco in Chaos) -->
+                        <polygon points="348,68 242,224 414,224" fill="#facc15" id="desk-lamp-beam" class="desk-lamp-beam" />
+
+                        <!-- Desk Surface -->
+                        <rect x="14" y="218" width="392" height="16" rx="3" fill="#ff5a36" stroke="#141413" stroke-width="2.6" />
+                        <rect x="34" y="234" width="14" height="36" fill="#141413" />
+                        <rect x="372" y="234" width="14" height="36" fill="#141413" />
+
+                        <!-- Hotspot 1: Monitor -->
+                        <g class="desk-hotspot" data-desk-cmd="projects" tabindex="0" role="button" aria-label="Click monitor to inspect projects">
+                            <rect x="182" y="182" width="56" height="36" fill="#ede6d6" stroke="#141413" stroke-width="2.4" />
+                            <rect x="160" y="210" width="100" height="8" rx="3" fill="#141413" />
+                            <rect x="116" y="46" width="188" height="138" rx="10" fill="#2563eb" stroke="#141413" stroke-width="2.8" />
+                            <rect x="128" y="58" width="164" height="114" rx="4" fill="#fffdf7" stroke="#141413" stroke-width="2.2" />
+                            <!-- Mini Monitor Header -->
+                            <rect x="128" y="58" width="164" height="18" fill="#141413" />
+                            <circle cx="139" cy="67" r="3" fill="#ff5a36" />
+                            <circle cx="149" cy="67" r="3" fill="#facc15" />
+                            <circle cx="159" cy="67" r="3" fill="#2563eb" />
+                            <text x="210" y="70" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#fffdf7">app.py — live</text>
+                            <!-- Live Screen Lines updated by JS -->
+                            <text id="desk-screen-line-1" x="140" y="98" font-family="monospace" font-size="10.5" font-weight="700" fill="#2563eb">&gt; flask run --port 5000</text>
+                            <text id="desk-screen-line-2" x="140" y="118" font-family="monospace" font-size="10" font-weight="700" fill="#141413">status: ready_to_build</text>
+                            <rect x="140" y="132" width="136" height="24" rx="4" fill="#f6f2e9" stroke="#141413" stroke-width="1.8" />
+                            <text id="desk-screen-line-3" x="148" y="148" font-family="monospace" font-size="9.5" font-weight="700" fill="#ff5a36">click monitor &rarr; projects</text>
+                        </g>
+
+                        <!-- Keyboard -->
+                        <rect x="142" y="206" width="128" height="12" rx="3" fill="#fffdf7" stroke="#141413" stroke-width="2.2" />
+                        <line x1="154" y1="212" x2="258" y2="212" stroke="#141413" stroke-width="2" stroke-dasharray="6 4" />
+
+                        <!-- Hotspot 2: Stack Books -->
+                        <g class="desk-hotspot" data-desk-cmd="skills" tabindex="0" role="button" aria-label="Click books to inspect core tech stack">
+                            <rect x="26" y="196" width="76" height="22" rx="3" fill="#2563eb" stroke="#141413" stroke-width="2.4" />
+                            <rect x="30" y="174" width="68" height="22" rx="3" fill="#facc15" stroke="#141413" stroke-width="2.4" />
+                            <rect x="36" y="154" width="58" height="20" rx="3" fill="#ff5a36" stroke="#141413" stroke-width="2.4" />
+                            <text x="64" y="210" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#fffdf7">MYSQL</text>
+                            <text x="64" y="188" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#141413">FLASK</text>
+                            <text x="65" y="167" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#fffdf7">PYTHON</text>
+                        </g>
+
+                        <!-- Hotspot 3: Coffee Mug with Animated Steam -->
+                        <g class="desk-hotspot" data-desk-cmd="coffee" tabindex="0" role="button" aria-label="Click coffee mug for caffeine boost">
+                            <path d="M312 180 H344 V212 A6 6 0 0 1 338 218 H318 A6 6 0 0 1 312 212 Z" fill="#fffdf7" stroke="#141413" stroke-width="2.4" />
+                            <path d="M344 186 H352 A4 4 0 0 1 352 204 H344" fill="none" stroke="#141413" stroke-width="2.4" />
+                            <rect x="316" y="190" width="24" height="14" fill="#ff5a36" />
+                            <path d="M322 172 Q325 163 322 156 M334 172 Q337 163 334 156" fill="none" stroke="#141413" stroke-width="2.2" stroke-linecap="round" class="desk-steam-lines" />
+                        </g>
+
+                        <!-- Hotspot 4: Desk Lamp -->
+                        <g class="desk-hotspot" data-desk-cmd="lamp" tabindex="0" role="button" aria-label="Click desk lamp to toggle warm light">
+                            <rect x="332" y="42" width="68" height="178" fill="transparent" />
+                            <rect x="358" y="206" width="38" height="12" rx="3" fill="#141413" />
+                            <path d="M377 206 V100 L356 64" fill="none" stroke="#141413" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M336 68 L352 46 L372 60 L356 80 Z" fill="#facc15" stroke="#141413" stroke-width="2.4" stroke-linejoin="round" />
+                        </g>
+                    </svg>
+
+                    <!-- Playable 2D Arcade Canvas Overlay (Catch Code, Dodge Bugs!) -->
+                    <div id="desk-arcade-overlay" class="desk-arcade-overlay" hidden>
+                        <div class="arcade-hud-bar">
+                            <span>SCORE: <strong id="arcade-score">0</strong></span>
+                            <span id="arcade-combo" class="arcade-combo">x1</span>
+                            <span id="arcade-lives" class="arcade-lives" aria-label="Lives">&#9829;&#9829;&#9829;</span>
+                            <span>BEST: <strong id="arcade-best">0</strong></span>
+                            <div class="arcade-hud-btns">
+                                <button type="button" id="desk-arcade-restart" class="arcade-exit-btn" title="Restart game">&#8635;</button>
+                                <button type="button" id="desk-arcade-exit" class="arcade-exit-btn">&larr; Desk</button>
+                            </div>
+                        </div>
+                        <canvas id="desk-arcade-canvas" class="desk-arcade-canvas"></canvas>
+                        <div class="arcade-footer-hint">CATCH CODE +10 &bull; GOLD &#9889; WIDE PADDLE &bull; AVOID RED BUGS</div>
+                    </div>
+                </div>
+
+                <div class="desk-hotspots-bar" role="group" aria-label="Desk quick actions">
+                    <button type="button" class="desk-spot-btn" data-desk-cmd="projects">Monitor: Projects</button>
+                    <button type="button" class="desk-spot-btn" data-desk-cmd="skills">Books: Stack</button>
+                    <button type="button" class="desk-spot-btn" data-desk-cmd="coffee">Coffee: Boost</button>
+                    <button type="button" class="desk-spot-btn" data-desk-cmd="lamp">Lamp: Light</button>
+                    <button type="button" class="desk-spot-btn" data-desk-cmd="note">Sticky Note</button>
+                </div>
+            </div>
+
+            <!-- Right Column: Live Interactive Mini Terminal -->
+            <div class="card-2d terminal-panel reveal">
+                <div class="terminal-topbar">
+                    <div class="terminal-dots" aria-hidden="true">
+                        <i class="t-dot-coral"></i>
+                        <i class="t-dot-yellow"></i>
+                        <i class="t-dot-blue"></i>
+                    </div>
+                    <span class="terminal-title">mukul@portfolio: ~</span>
+                </div>
+
+                <div class="terminal-quick-chips" role="group" aria-label="Quick terminal commands">
+                    <button type="button" class="terminal-chip" data-term-cmd="play">play</button>
+                    <button type="button" class="terminal-chip terminal-chip-chaos" data-term-cmd="chaos">chaos</button>
+                    <button type="button" class="terminal-chip" data-term-cmd="about">about</button>
+                    <button type="button" class="terminal-chip" data-term-cmd="skills">skills</button>
+                    <button type="button" class="terminal-chip" data-term-cmd="projects">projects</button>
+                    <button type="button" class="terminal-chip" data-term-cmd="coffee">coffee</button>
+                    <button type="button" class="terminal-chip" data-term-cmd="clear">clear</button>
+                </div>
+
+                <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+
+                <form id="terminal-form" class="terminal-prompt-form" autocomplete="off">
+                    <label for="terminal-input" class="terminal-prompt-prefix">$&gt;</label>
+                    <input type="text" id="terminal-input" placeholder="Try 'play', 'chaos', 'about', 'skills'..." aria-label="Portfolio terminal command input">
+                    <button type="submit" class="btn btn-primary terminal-run-btn">Run</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section section-bordered">
+    <div class="container">
+        <div class="section-title-center reveal">
+            <span class="mono-tag">01 // DEVELOPER PROFILE</span>
+            <h2>About Me</h2>
+        </div>
+
+        <div class="about-dossier-grid">
+            <aside class="card-2d about-sidebar-card reveal">
+                <div class="pixel-avatar-frame avatar-animated" tabindex="0" role="button" aria-label="Animate Mukul avatar">
+                    <img src="{{ url_for('static', filename='images/profile.png') }}"
+                         alt="{{ site_owner }} 2D pixel avatar"
+                         class="avatar-sprite-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="pixel-avatar-fallback" aria-hidden="true">
+                        <span>{{ site_owner[0]|upper }}</span>
+                    </div>
+                    <div class="avatar-steam" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="avatar-sparkles" aria-hidden="true">
+                        <i></i><i></i><i></i>
+                    </div>
+                    <span class="avatar-hud-tag">P1 // IDLE</span>
+                </div>
+
+                <div class="sidebar-identity">
+                    <div class="availability-pill">
+                        <span class="avail-dot" aria-hidden="true"></span>
+                        <span>Open for Internship &amp; Fresher Roles</span>
+                    </div>
+                    <h3>{{ site_owner }}</h3>
+                    <p class="sidebar-role">{{ site_role }}</p>
+                    <p class="sidebar-loc">{{ site_location }} &bull; Panjab University (2023–2026)</p>
+                </div>
+
+                <div class="sidebar-metrics">
+                    <div>
+                        <strong>{{ projects|length }}</strong>
+                        <span>Projects</span>
+                    </div>
+                    <div>
+                        <strong>{{ skills|length }}</strong>
+                        <span>Skills</span>
+                    </div>
+                    <div>
+                        <strong>{{ achievements|length }}</strong>
+                        <span>Credentials</span>
+                    </div>
+                </div>
+
+                <div class="social-rules-list">
+                    <a href="{{ github_url }}" target="_blank" rel="noopener noreferrer" class="social-rule-link">
+                        <span>GitHub</span>
+                        <span>&#8599;</span>
+                    </a>
+                    {% if linkedin_url %}
+                        <a href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-rule-link">
+                            <span>LinkedIn</span>
+                            <span>&#8599;</span>
+                        </a>
+                    {% endif %}
+                    {% if instagram_url %}
+                        <a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-rule-link">
+                            <span>Instagram</span>
+                            <span>&#8599;</span>
+                        </a>
+                    {% endif %}
+                    <a href="mailto:{{ site_email }}" class="social-rule-link social-email">
+                        <span>{{ site_email }}</span>
+                        <span>&#8599;</span>
+                    </a>
+                    <a href="tel:{{ site_phone|replace(' ', '') }}" class="social-rule-link">
+                        <span>{{ site_phone }}</span>
+                        <span>&#8599;</span>
+                    </a>
+                </div>
+            </aside>
+
+            <div class="about-main-col">
+                <div class="card-2d about-summary-card reveal">
+                    <div class="card-header-bar">
+                        <span class="mono-tag">SUMMARY.MD</span>
+                        <span class="mono-tag">B.A. INFORMATION TECHNOLOGY</span>
+                    </div>
+                    <p class="about-prose">
+                        I'm <strong>{{ site_owner }}</strong>, an Information Technology student at <strong>Panjab University, Chandigarh</strong> (2023–2026)
+                        with hands-on experience in <strong>Python, Flask, MySQL, MongoDB, HTML5, CSS3, JavaScript, and Git</strong>.
+                    </p>
+                    <p class="about-prose">
+                        I design and build database-driven web applications focused on clean backend architecture, structured relational schemas,
+                        REST API integration, and responsive 2D user interfaces.
+                    </p>
+                </div>
+
+                <div class="about-pillars-row">
+                    <div class="card-2d mini-pillar reveal">
+                        <span class="mono-tag">01 // BACKEND</span>
+                        <h4>Python &amp; Flask</h4>
+                        <p>Modular blueprints, server-side validation, and clean OOP workflows.</p>
+                    </div>
+                    <div class="card-2d mini-pillar reveal">
+                        <span class="mono-tag">02 // DATA</span>
+                        <h4>MySQL &amp; MongoDB</h4>
+                        <p>Normalized relational schemas, parameterized SQL, and CRUD persistence.</p>
+                    </div>
+                    <div class="card-2d mini-pillar reveal">
+                        <span class="mono-tag">03 // INTERFACE</span>
+                        <h4>2D Web &amp; APIs</h4>
+                        <p>REST API integration, semantic HTML5/CSS3, and vanilla JavaScript.</p>
+                    </div>
+                </div>
+
+                <div class="card-2d about-skills-panel reveal">
+                    <div class="card-header-bar">
+                        <span class="mono-tag">TECHNICAL STACK</span>
+                        <a href="{{ url_for('main.about') }}" class="inline-action-link">Full Profile &rarr;</a>
+                    </div>
+                    <div class="skill-matrix-cols">
+                        <div class="skill-group-row">
+                            <span class="mono-tag">Languages</span>
+                            <div class="skill-chip-list">
+                                <span>Python</span>
+                                <span>JavaScript</span>
+                                <span>HTML5 &amp; CSS3</span>
+                                <span>SQL</span>
+                            </div>
+                        </div>
+                        <div class="skill-group-row">
+                            <span class="mono-tag">Frameworks &amp; DB</span>
+                            <div class="skill-chip-list">
+                                <span>Flask</span>
+                                <span>REST APIs</span>
+                                <span>MySQL</span>
+                                <span>MongoDB</span>
+                            </div>
+                        </div>
+                        <div class="skill-group-row">
+                            <span class="mono-tag">Core Concepts</span>
+                            <div class="skill-chip-list">
+                                <span>OOP</span>
+                                <span>DBMS</span>
+                                <span>Debugging</span>
+                                <span>Git &amp; GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="experience" class="section section-bordered">
+    <div class="container">
+        <div class="section-title-center reveal">
+            <span class="mono-tag">02 // CREDENTIALS &amp; PROFICIENCY</span>
+            <h2>Education, Skills &amp; Certifications</h2>
+        </div>
+
+        {% if achievements %}
+            <div class="credentials-grid">
+                {% for item in achievements %}
+                    <article class="card-2d credential-card reveal">
+                        <div class="card-header-bar">
+                            <span class="mono-tag">0{{ loop.index }} // {% if 'University' in item.title or 'B.A.' in item.title %}EDUCATION{% else %}CERTIFICATION{% endif %}</span>
+                            <span class="mono-tag">{% if 'B.A.' in item.title %}2023 – 2026{% else %}JUNE 2026{% endif %}</span>
+                        </div>
+                        <h3 class="credential-title">{{ item.title }}</h3>
+                        <p class="about-prose">{{ item.description }}</p>
+                        <div class="credential-footer">
+                            <span class="mono-tag">{{ site_location }}</span>
+                            <span class="mono-tag">VERIFIED</span>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="skill-category-grid">
+            {% for category, cat_skills in skills|groupby('category') %}
+                <div class="card-2d skill-cat-card reveal">
+                    <div class="card-header-bar">
+                        <span class="mono-tag">{{ category or 'Core Stack' }}</span>
+                        <span class="mono-tag">{{ cat_skills|length }} SKILLS</span>
+                    </div>
+
+                    <div class="skill-bars-stack">
+                        {% for skill in cat_skills %}
+                            <div class="skill-bar-row">
+                                <div class="skill-bar-meta">
+                                    <span class="skill-bar-name">{{ skill.name }}</span>
+                                    <span class="mono-tag">{{ skill.proficiency or 80 }}%</span>
+                                </div>
+                                <div class="exp-skill-bar" aria-label="{{ skill.name }} proficiency {{ skill.proficiency or 80 }}%">
+                                    <div class="exp-skill-fill" style="width: {{ skill.proficiency or 80 }}%;"></div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="section section-bordered">
+    <div class="container">
+        <div class="section-title-center reveal">
+            <h2>Projects</h2>
+        </div>
+
+        {% if projects %}
+            <div class="project-grid">
+                {% for project in projects[:6] %}
+                    <article class="card-2d project-card reveal">
+                        <div class="project-media">
+                            {% if project.image %}
+                                <img src="{{ url_for('static', filename=project.image) }}"
+                                     alt="{{ project.title }}"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% endif %}
+                            <div class="project-media-fallback" {% if project.image %}style="display:none;"{% endif %}>
+                                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="2" y="3" width="20" height="18" stroke="#ff3b47" stroke-width="1.6"/>
+                                    <path d="M2 8H22" stroke="#ff7b1a" stroke-width="1.6"/>
+                                    <path d="M7 12L10 14.5L7 17M12 17H16" stroke="#fdf4f2" stroke-width="1.6"/>
+                                </svg>
+                                <span class="mono-tag">{{ project.category or 'WEB APP' }}</span>
+                            </div>
+                            <span class="project-category-pill">{{ project.category or 'Development' }}</span>
+                        </div>
+
+                        <div class="project-body">
+                            <h3>{{ project.title }}</h3>
+                            <p>{{ project.description }}</p>
+                            {% if project.technologies %}
+                                <div class="tech-tags">
+                                    {% for tech in project.technologies.split(',') %}
+                                        <span>{{ tech.strip() }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="project-footer">
+                            {% if project.github_url %}
+                                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">GitHub</a>
+                            {% endif %}
+                            {% if project.demo_url %}
+                                <a href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">Demo</a>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <div class="projects-more-row reveal">
+                <a href="{{ url_for('projects.projects_page') }}" class="btn btn-secondary">Browse All Projects</a>
+            </div>
+        {% else %}
+            <div class="empty-state card-2d">
+                <h3>No projects added yet</h3>
+                <p>Add projects from the <a href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a> to showcase them here.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section id="contact" class="section section-bordered">
+    <div class="container">
+        <div class="section-title-center reveal">
+            <span class="mono-tag">04 // GET IN TOUCH</span>
+            <h2>Contact</h2>
+        </div>
+
+        {% include "partials/contact_section.html" %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}

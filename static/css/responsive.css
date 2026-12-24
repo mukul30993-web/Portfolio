@@ -1,0 +1,154 @@
+@media (max-width: 960px) {
+    .about-dossier-grid,
+    .about-grid,
+    .contact-split,
+    .dev-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-orbital-stamp {
+        width: 118px;
+        height: 118px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .about-pillars-row,
+    .skill-matrix-cols,
+    .credentials-grid,
+    .skill-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stats-grid,
+    .admin-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-emoji-float.game-pos-2,
+    .game-emoji-float.game-pos-6 {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-dotgrid {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .hero-orbital-stamp {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 120px;
+        height: 120px;
+        margin: 4px auto 0;
+    }
+
+    .hero-outlined-backdrop {
+        padding-left: 12px;
+    }
+
+    .companion-forge-card {
+        padding: 28px 20px;
+    }
+
+    .hold-intro-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .intro-words-stack {
+        align-items: center;
+    }
+
+    .intro-word-line[data-line="2"] {
+        margin-left: 0;
+    }
+
+    .intro-char-svg {
+        width: 190px;
+    }
+
+    .hold-intro-controls {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px 24px;
+        background: var(--bg);
+        border-bottom: 2px solid var(--border);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .hero-dotgrid {
+        min-height: 64vh;
+        padding: 72px 0;
+    }
+
+    .floating-icons-layer {
+        opacity: 0.35;
+    }
+
+    .skills-grid,
+    .admin-form-grid,
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-box-2d {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .intro-word-outline,
+    .intro-word-fill {
+        font-size: clamp(2.15rem, 11vw, 3.2rem);
+    }
+
+    .intro-char-svg {
+        width: 168px;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-list-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

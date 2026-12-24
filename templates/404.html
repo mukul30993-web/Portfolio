@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}404 Not Found | {{ site_title }}{% endblock %}
+
+{% block content %}
+<section class="section auth-section">
+    <div class="container auth-container">
+        <div class="card-2d auth-card" style="text-align: center;">
+            <span class="mono-tag">ERROR 404</span>
+            <h1>Page Not Found</h1>
+            <p class="auth-subtitle">The page you requested could not be found or has been moved.</p>
+            <a href="{{ url_for('main.home') }}" class="btn btn-primary">Return Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

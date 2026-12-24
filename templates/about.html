@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}About | {{ site_title }}{% endblock %}
+
+{% block content %}
+<section class="page-banner section">
+    <div class="container">
+        <span class="mono-tag">ABOUT ME // {{ site_location }}</span>
+        <h1>{{ site_owner|title }} &mdash; Developer Profile</h1>
+        <p class="page-subtitle">B.A. Information Technology student at Panjab University, Chandigarh building Python, Flask, MySQL &amp; MongoDB web systems.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container about-grid">
+        <aside class="card-2d about-profile-card reveal">
+            <div class="pixel-avatar-frame avatar-animated" style="margin-bottom: 18px;" tabindex="0" role="button" aria-label="Animate Mukul avatar">
+                <img src="{{ url_for('static', filename='images/profile.png') }}"
+                     alt="{{ site_owner|title }}"
+                     class="avatar-sprite-img"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="pixel-avatar-fallback" aria-hidden="true">
+                    <span>{{ site_owner[0]|upper }}</span>
+                </div>
+                <div class="avatar-steam" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="avatar-sparkles" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                </div>
+                <span class="avatar-hud-tag">P1 // IDLE</span>
+                <span class="player-badge">{{ site_owner|title }} // {{ site_location }}</span>
+            </div>
+            <h2 style="font-size: 1.25rem;">{{ site_owner|title }}</h2>
+            <p class="muted-text" style="margin-top: 6px;">{{ site_role }} &middot; {{ site_location }}</p>
+            <div class="about-stats-row">
+                <div>
+                    <strong>{{ project_count }}</strong>
+                    <span>Projects</span>
+                </div>
+                <div>
+                    <strong>{{ skills|length }}</strong>
+                    <span>Skills</span>
+                </div>
+                <div>
+                    <strong>{{ achievements|length }}</strong>
+                    <span>Awards</span>
+                </div>
+            </div>
+            <a href="{{ github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Visit GitHub Profile</a>
+        </aside>
+
+        <div class="about-bio-stack">
+            <div class="card-2d reveal">
+                <div class="card-header-bar">
+                    <span class="mono-tag">PROFILE SUMMARY</span>
+                    <span class="mono-tag">2023 – 2026</span>
+                </div>
+                <p>
+                    Information Technology student at <strong>Panjab University, Chandigarh</strong> (2023–2026) with hands-on experience in
+                    <strong>Python, Flask, MySQL, MongoDB, HTML5, CSS3, JavaScript, and Git</strong>. Focused on clean backend architecture,
+                    REST API development, and database-driven web applications. Seeking a Python Developer Internship or Fresher role.
+                </p>
+            </div>
+
+            <div class="card-2d reveal">
+                <div class="card-header-bar">
+                    <span class="mono-tag">TECHNICAL SKILLS</span>
+                    <span class="mono-tag">{{ skills|length }} SKILLS</span>
+                </div>
+                <div class="skills-grid">
+                    {% for skill in skills %}
+                        <div>
+                            <div class="skill-top">
+                                <span>{{ skill.name }}</span>
+                                <span class="mono-tag">{{ skill.proficiency or 80 }}%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" style="--target-width: {{ skill.proficiency or 80 }}%;"></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-bordered">
+    <div class="container">
+        <div class="section-title-center reveal">
+            <span class="mono-tag">CREDENTIALS</span>
+            <h2>Education &amp; Certifications</h2>
+        </div>
+
+        {% if achievements %}
+            <div class="achievements-grid">
+                {% for item in achievements %}
+                    <article class="card-2d achievement-card reveal">
+                        {% if item.certificate_image %}
+                            <img src="{{ url_for('static', filename=item.certificate_image) }}" alt="{{ item.title }}" class="cert-thumb">
+                        {% endif %}
+                        <span class="mono-tag">{{ item.date_earned or 'Verified' }}</span>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state card-2d">
+                <h3>Credentials Showcase Ready</h3>
+                <p>Certificates added via the <a href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a> will appear here automatically.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

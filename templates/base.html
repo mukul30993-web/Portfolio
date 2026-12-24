@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="darkreader-lock">
+    <title>{% block title %}{{ site_title }}{% endblock %}</title>
+    <meta name="description" content="2D Paper &amp; Ink Developer Portfolio of {{ site_owner }} — Python, Flask, MySQL, MongoDB, and REST APIs.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="scroll-runner-track" aria-hidden="true">
+            <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+            <span class="track-goal-flag" id="track-goal-flag" title="Level Goal">🏆</span>
+        </div>
+
+        <div class="pixel-runner" id="pixel-runner" aria-hidden="true">
+            <svg class="runner-sprite" width="32" height="40" viewBox="0 0 16 20" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+                <!-- Hair -->
+                <rect x="4" y="1" width="8" height="2" fill="#141413"/>
+                <rect x="3" y="2" width="10" height="2" fill="#141413"/>
+                <rect x="2" y="3" width="12" height="2" fill="#141413"/>
+                <!-- Face -->
+                <rect x="4" y="5" width="8" height="5" fill="#f3c194"/>
+                <rect x="5" y="6" width="2" height="2" fill="#141413"/>
+                <rect x="9" y="6" width="2" height="2" fill="#141413"/>
+                <rect x="7" y="8" width="2" height="1" fill="#c97a4b"/>
+                <!-- Shirt (Cobalt Blue + Coral 2D ink sprite) -->
+                <rect class="runner-shirt" x="4" y="10" width="8" height="5" fill="#2563eb"/>
+                <rect class="runner-sleeve" x="3" y="11" width="1" height="3" fill="#ff5a36"/>
+                <rect class="runner-sleeve" x="12" y="11" width="1" height="3" fill="#ff5a36"/>
+                <!-- Legs Frame A (stride) -->
+                <g class="legs-frame-a">
+                    <rect x="4" y="15" width="3" height="3" fill="#141413"/>
+                    <rect x="9" y="15" width="3" height="2" fill="#141413"/>
+                    <rect class="runner-boots" x="3" y="18" width="3" height="2" fill="#ff5a36"/>
+                    <rect class="runner-boots" x="10" y="17" width="3" height="2" fill="#ff5a36"/>
+                </g>
+                <!-- Legs Frame B (stride alt) -->
+                <g class="legs-frame-b">
+                    <rect x="5" y="15" width="2" height="2" fill="#141413"/>
+                    <rect x="8" y="15" width="3" height="3" fill="#141413"/>
+                    <rect class="runner-boots" x="4" y="17" width="3" height="2" fill="#ff5a36"/>
+                    <rect class="runner-boots" x="9" y="18" width="3" height="2" fill="#ff5a36"/>
+                </g>
+                <!-- Legs Idle -->
+                <g class="legs-frame-idle">
+                    <rect x="4" y="15" width="3" height="3" fill="#141413"/>
+                    <rect x="9" y="15" width="3" height="3" fill="#141413"/>
+                    <rect class="runner-boots" x="4" y="18" width="3" height="2" fill="#ff5a36"/>
+                    <rect class="runner-boots" x="9" y="18" width="3" height="2" fill="#ff5a36"/>
+                </g>
+            </svg>
+        </div>
+
+        <nav class="navbar container" aria-label="Primary navigation">
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="{{ url_for('main.home') }}" class="{% if request.endpoint == 'main.home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('main.home') }}#about" class="{% if request.endpoint == 'main.about' %}active{% endif %}">About Me</a>
+                <a href="{{ url_for('main.home') }}#experience">Experience</a>
+                <a href="{{ url_for('projects.projects_page') }}" class="{% if request.endpoint == 'projects.projects_page' %}active{% endif %}">Projects</a>
+                <a href="{{ url_for('contact.contact_page') }}" class="{% if request.endpoint == 'contact.contact_page' %}active{% endif %}">Contact</a>
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-pill {% if request.blueprint == 'admin' %}active{% endif %}">Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack container" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                    <div class="flash-alert flash-{{ category }}">
+                        <span>{{ message }}</span>
+                        <button type="button" class="flash-close" aria-label="Dismiss">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-minimal">
+            <div class="footer-mini-links">
+                <a href="{{ url_for('main.home') }}">Home</a>
+                <a href="{{ url_for('main.about') }}">About</a>
+                <a href="{{ url_for('projects.projects_page') }}">Projects</a>
+                <a href="{{ url_for('contact.contact_page') }}">Contact</a>
+                <a href="{{ github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                {% if linkedin_url %}<a href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+                {% if instagram_url %}<a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>{% endif %}
+            </div>
+            <p>&copy; 2026 {{ site_owner }} &bull; Built with Python, Flask &amp; MySQL</p>
+        </div>
+    </footer>
+
+    <button type="button" class="scroll-top-rocket" id="scroll-top-rocket" aria-label="Back to top" title="Launch back to top">🚀</button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

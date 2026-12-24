@@ -1,0 +1,460 @@
+.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+.js-reveal .reveal.is-visible {
+    animation: inkRevealIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes inkRevealIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Hero Title Clean Paper & Ink Shift */
+.hero-name {
+    animation: heroPaperShift 6s ease-in-out infinite;
+}
+
+@keyframes heroPaperShift {
+    0%, 92%, 100% {
+        transform: translate(0, 0);
+        text-shadow: 5px 5px 0 #facc15;
+    }
+    94% {
+        transform: translate(-2px, -2px);
+        text-shadow: 7px 7px 0 #2563eb;
+    }
+    96% {
+        transform: translate(2px, 1px);
+        text-shadow: 5px 5px 0 #ff5a36;
+    }
+}
+
+.avail-dot {
+    animation: availBeacon 1.8s ease-out infinite;
+}
+
+@keyframes availBeacon {
+    0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+    75%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Segmented Skill Bar Grow on Reveal */
+.skill-cat-card .exp-skill-fill {
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+.skill-cat-card.is-visible .exp-skill-fill {
+    animation: skillFillReveal 0.85s steps(12, end) forwards;
+}
+
+@keyframes skillFillReveal {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+@keyframes sheenSweep {
+    0%   { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+}
+
+/* Gaming Emoji 2D Animations */
+.anim-bob {
+    animation: gameBob 3.2s steps(4, end) infinite;
+}
+
+.anim-invader {
+    animation: invaderStep 2.8s steps(4, end) infinite;
+}
+
+.anim-coin {
+    animation: coinSpin2D 2.4s steps(4, end) infinite;
+}
+
+.anim-rocket {
+    animation: rocketThrust 2.6s steps(4, end) infinite;
+}
+
+.anim-pulse-2d {
+    animation: zapPulse 2s steps(3, end) infinite;
+}
+
+.track-goal-flag.is-reached {
+    animation: trophyJump 0.7s steps(2, end) infinite;
+}
+
+.scroll-top-rocket:hover {
+    animation: rocketThrust 0.6s steps(2, end) infinite;
+}
+
+/* Pixel Avatar Character Animations */
+.avatar-animated .avatar-sprite-img {
+    animation: avatarIdleBreath 1.8s steps(2, end) infinite;
+}
+
+.avatar-animated:hover .avatar-sprite-img {
+    animation: avatarAlertBob 0.75s steps(2, end) infinite;
+}
+
+.avatar-animated.is-hopping .avatar-sprite-img {
+    animation: avatarHop 0.42s steps(4, end) 1;
+}
+
+.avatar-steam span:nth-child(1) {
+    animation: steamRise 1.6s steps(4, end) infinite;
+}
+
+.avatar-steam span:nth-child(2) {
+    animation: steamRise 1.6s steps(4, end) 0.5s infinite;
+}
+
+.avatar-steam span:nth-child(3) {
+    animation: steamRise 1.6s steps(4, end) 1s infinite;
+}
+
+.avatar-sparkles i:nth-child(1) {
+    animation: pixelSparkTwinkle 2.1s steps(2, end) infinite;
+}
+
+.avatar-sparkles i:nth-child(2) {
+    animation: pixelSparkTwinkle 2.4s steps(2, end) 0.7s infinite;
+}
+
+.avatar-sparkles i:nth-child(3) {
+    animation: pixelSparkTwinkle 1.9s steps(2, end) 1.2s infinite;
+}
+
+@keyframes avatarIdleBreath {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.015, 1.02);
+    }
+}
+
+@keyframes avatarAlertBob {
+    0%, 100% {
+        transform: translateY(-2px) scale(1.02);
+    }
+    50% {
+        transform: translateY(-6px) scale(1.04);
+    }
+}
+
+@keyframes avatarHop {
+    0%   { transform: translateY(0) scale(1); }
+    35%  { transform: translateY(-14px) scale(1.05); }
+    70%  { transform: translateY(2px) scale(1.02, 0.96); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes steamRise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    30% {
+        opacity: 0.9;
+        transform: translate(-2px, -8px);
+    }
+    70% {
+        opacity: 0.7;
+        transform: translate(3px, -18px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-1px, -28px);
+    }
+}
+
+@keyframes pixelSparkTwinkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.35);
+    }
+}
+
+@keyframes gameBob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes invaderStep {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(8px, -6px); }
+    50%  { transform: translate(0, -10px); }
+    75%  { transform: translate(-8px, -4px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes coinSpin2D {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    25%      { transform: translateY(-8px) scaleX(0.35); }
+    50%      { transform: translateY(-12px) scaleX(-1); }
+    75%      { transform: translateY(-6px) scaleX(0.35); }
+}
+
+@keyframes rocketThrust {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(6px, -12px); }
+}
+
+@keyframes zapPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.14) translateY(-4px); }
+}
+
+@keyframes trophyJump {
+    0%, 100% { transform: translateY(0) scale(1.25); }
+    50%      { transform: translateY(-4px) scale(1.35); }
+}
+
+@keyframes xpFloatUp {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -44px);
+    }
+}
+
+@keyframes bubbleFloatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes sparkBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx, 18px), var(--ty, -24px)) scale(0.5);
+    }
+}
+
+.pixel-cursor {
+    animation: pixelBlink 1s steps(2, start) infinite;
+}
+
+.orbital-ring-svg {
+    animation: orbitalSpin 18s linear infinite;
+}
+
+.hero-orbital-stamp:hover .orbital-ring-svg {
+    animation-duration: 7s;
+}
+
+.forge-character-float {
+    animation: forgeFloat 3.6s ease-in-out infinite;
+}
+
+.forge-character-float.is-launching {
+    animation: forgeLaunchPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forge-arm-left {
+    transform-origin: 72px 166px;
+    animation: forgeArmBobLeft 3.2s ease-in-out infinite;
+}
+
+.forge-arm-right {
+    transform-origin: 205px 168px;
+    animation: forgeArmBobRight 3.2s ease-in-out infinite;
+}
+
+.forge-hat-group {
+    animation: forgeHatHover 3.6s ease-in-out infinite;
+}
+
+.forge-wand-star {
+    transform-origin: 234px 98px;
+    animation: forgeStarPulse 2.4s ease-in-out infinite;
+}
+
+.forge-flame {
+    transform-origin: center top;
+    animation: forgeThrusterFlicker 0.35s ease-in-out infinite alternate;
+}
+
+.forge-flame-r {
+    animation-delay: 0.15s;
+}
+
+.forge-mug-steam {
+    animation: avatarSteam 2s ease-in-out infinite;
+}
+
+.orbit-rune {
+    animation: forgeRuneBob 3.8s ease-in-out infinite;
+}
+
+.rune-2 { animation-delay: 0.8s; }
+.rune-3 { animation-delay: 1.6s; }
+
+@keyframes forgeThrusterFlicker {
+    from {
+        transform: scaleY(0.82);
+        opacity: 0.8;
+    }
+    to {
+        transform: scaleY(1.18);
+        opacity: 1;
+    }
+}
+
+@keyframes forgeRuneBob {
+    0%, 100% {
+        transform: translateY(0px);
+        opacity: 0.45;
+    }
+    50% {
+        transform: translateY(-7px);
+        opacity: 0.9;
+    }
+}
+
+@keyframes orbitalSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes forgeFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes forgeHatHover {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-4px) rotate(-1.5deg);
+    }
+}
+
+@keyframes forgeArmBobLeft {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-4px) rotate(-3deg);
+    }
+}
+
+@keyframes forgeArmBobRight {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(3deg);
+    }
+}
+
+@keyframes forgeStarPulse {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.16) rotate(12deg);
+    }
+}
+
+@keyframes forgeLaunchPop {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    40% {
+        transform: translateY(-20px) scale(1.06);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pixelBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+.desk-steam-lines {
+    animation: steamRise 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .js-reveal .reveal,
+    .js-reveal .reveal.is-visible,
+    .hero-name,
+    .avail-dot,
+    .skill-cat-card .exp-skill-fill,
+    .skill-cat-card.is-visible .exp-skill-fill,
+    .anim-bob,
+    .anim-invader,
+    .anim-coin,
+    .anim-rocket,
+    .anim-pulse-2d,
+    .track-goal-flag.is-reached,
+    .scroll-top-rocket:hover,
+    .avatar-animated .avatar-sprite-img,
+    .avatar-animated:hover .avatar-sprite-img,
+    .avatar-animated.is-hopping .avatar-sprite-img,
+    .avatar-steam span,
+    .avatar-sparkles i,
+    .orbital-ring-svg,
+    .desk-steam-lines,
+    .desk-scene-panel.is-chaos-on,
+    .desk-scene-panel.is-chaos-on .desk-lamp-beam,
+    .chaos-sticker,
+    .pixel-cursor {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}

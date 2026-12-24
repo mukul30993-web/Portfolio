@@ -1,0 +1,61 @@
+<div class="contact-split">
+    <div class="card-2d contact-info-card reveal">
+        <div class="card-header-bar">
+            <span class="mono-tag">DIRECT CHANNELS</span>
+            <span class="mono-tag">{{ site_location }}</span>
+        </div>
+
+        <p class="about-prose">
+            Looking for a <strong>Python Developer Internship</strong> or <strong>Fresher role</strong> in backend and full-stack web development.
+            Send a message using the form or connect directly through any channel below.
+        </p>
+
+        <div class="contact-channel-list">
+            <div class="contact-channel-row">
+                <div class="channel-meta">
+                    <span class="mono-tag">EMAIL</span>
+                    <a href="mailto:{{ site_email }}" class="channel-val">{{ site_email }}</a>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary copy-btn" data-copy="{{ site_email }}">Copy</button>
+            </div>
+
+            <div class="contact-channel-row">
+                <div class="channel-meta">
+                    <span class="mono-tag">PHONE</span>
+                    <a href="tel:{{ site_phone|replace(' ', '') }}" class="channel-val">{{ site_phone }}</a>
+                </div>
+                <a href="tel:{{ site_phone|replace(' ', '') }}" class="btn btn-sm btn-secondary">Call</a>
+            </div>
+
+            <a href="{{ github_url }}" target="_blank" rel="noopener noreferrer" class="social-rule-link">
+                <span>GitHub // mukul30993-web</span>
+                <span>&#8599;</span>
+            </a>
+            {% if linkedin_url %}
+                <a href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-rule-link">
+                    <span>LinkedIn // {{ site_owner|title }}</span>
+                    <span>&#8599;</span>
+                </a>
+            {% endif %}
+            {% if instagram_url %}
+                <a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-rule-link">
+                    <span>Instagram</span>
+                    <span>&#8599;</span>
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="contact-meta-footer">
+            <span class="mono-tag">STATUS: AVAILABLE</span>
+            <span class="mono-tag">REPLY: &lt; 24H</span>
+        </div>
+    </div>
+
+    <div class="card-2d contact-form-card reveal">
+        <div class="card-header-bar">
+            <span class="mono-tag">SEND MESSAGE</span>
+            <span class="mono-tag">DIRECT INBOX</span>
+        </div>
+        {% include "partials/contact_form.html" %}
+    </div>
+</div>
